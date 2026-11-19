@@ -16,7 +16,7 @@ RUN npm run build:prod
 # Stage 2: serve the static bundle.
 # This app has no SSR — it is a single-page app, so nginx serves the files
 # directly rather than running a node server.
-FROM nginx:1.30.6-alpine AS serve
+FROM nginx:1.30.7-alpine AS serve
 
 COPY --from=build /usr/src/app/dist/elementar-rt-minimalistic/browser /usr/share/nginx/html
 
